@@ -1,0 +1,47 @@
+@page "/register"
+@using Microsoft.AspNetCore.Components.Forms
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<h3>Register</h3>
+
+<EditForm Model="@registerModel" OnValidSubmit="HandleRegister">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <InputText @bind-Value="registerModel.FullName" placeholder="Full Name" class="form-control" />
+    <InputText @bind-Value="registerModel.Email" placeholder="Email" class="form-control" />
+    <InputText @bind-Value="registerModel.Password" placeholder="Password" type="password" class="form-control" />
+    <InputSelect @bind-Value="registerModel.Role" class="form-control">
+        <option value="">Select Role</option>
+        <option value="Pilot">Pilot</option>
+        <option value="Instructor">Instructor</option>
+        <option value="Admin">Admin</option>
+    </InputSelect>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+</EditForm>
+
+@code {
+    private RegisterRequest registerModel = new();
+
+    private async Task HandleRegister()
+    {
+        var response = await Http.PostAsJsonAsync("https://localhost:5197/api/auth/register", registerModel);
+        if (response.IsSuccessStatusCode)
+        {
+            Nav.NavigateTo("/login");
+        }
+        else
+        {
+            // Handle error (e.g., show message)
+        }
+    }
+    public class RegisterRequest
+    {
+        public string? FullName { get; set; }
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+        public string? Role { get; set; }
+    }
+}

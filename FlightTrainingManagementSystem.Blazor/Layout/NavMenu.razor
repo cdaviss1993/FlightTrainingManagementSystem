@@ -1,0 +1,97 @@
+﻿@inject IJSRuntime JS
+@inject NavigationManager Nav
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Flight Training</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                @if (isLoggedIn)
+                {
+                    <li class="nav-item">
+                        <span class="navbar-text text-light me-3">Welcome, @userName</span>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light" @onclick="Logout">Logout</button>
+                    </li>
+
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <NavLink class="nav-link" href="/register">Register</NavLink>
+                    </li>
+                    <li class="nav-item">
+                        <NavLink class="nav-link" href="/login">Login</NavLink>
+                    </li>
+                }
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">Home</NavLink>
+                </li>
+
+                <!-- Future role-based links -->
+                @* <li class="nav-item">
+                    <NavLink class="nav-link" href="/dashboard">Dashboard</NavLink>
+                </li> *@
+            </ul>
+        </div>
+    </div>
+</nav>
+
+@code {
+    private bool isLoggedIn;
+
+    private string userName;
+
+
+
+    private async Task Logout()
+    {
+        await JS.InvokeVoidAsync("localStorage.removeItem", "authToken");
+        Nav.NavigateTo("/login", forceLoad: true);
+    }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        var token = await JS.InvokeAsync<string>("localStorage.getItem", "authToken");
+        isLoggedIn = !string.IsNullOrEmpty(token);
+
+        if (isLoggedIn)
+        {
+            var payload = ParseJwtPayload(token);
+            userName = payload?.GetValueOrDefault("email") ?? "User"; // Or use "name" if you include it in the token
+        }
+    }
+
+    private Dictionary<string, string> ParseJwtPayload(string token)
+    {
+        try
+        {
+            var parts = token.Split('.');
+            if (parts.Length != 3) return null;
+
+            var payload = parts[1];
+            var json = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(PadBase64(payload)));
+            return System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(json);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private string PadBase64(string base64)
+    {
+        switch (base64.Length % 4)
+        {
+            case 2: return base64 + "==";
+            case 3: return base64 + "=";
+            default: return base64;
+        }
+    }
+
+}

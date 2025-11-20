@@ -1,0 +1,6 @@
+@FlightTrainingManagementSystem.API_HostAddress = http://localhost:5197
+
+GET {{FlightTrainingManagementSystem.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

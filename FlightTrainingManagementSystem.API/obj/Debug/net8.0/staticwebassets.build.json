@@ -1,0 +1,31 @@
+{
+  "Version": 1,
+  "Hash": "VpzsF2ApWUblpeiop0wrQuLTCOYhbxPEyknCzl3G6B8=",
+  "Source": "FlightTrainingManagementSystem.API",
+  "BasePath": "_content/FlightTrainingManagementSystem.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\chris\\.nuget\\packages\\microsoft.aspnetcore.components.webassembly.authentication\\10.0.0\\staticwebassets\\AuthenticationService.js",
+      "SourceId": "Microsoft.AspNetCore.Components.WebAssembly.Authentication",
+      "SourceType": "Package",
+      "ContentRoot": "C:\\Users\\chris\\.nuget\\packages\\microsoft.aspnetcore.components.webassembly.authentication\\10.0.0\\staticwebassets\\",
+      "BasePath": "_content/Microsoft.AspNetCore.Components.WebAssembly.Authentication",
+      "RelativePath": "AuthenticationService.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\chris\\.nuget\\packages\\microsoft.aspnetcore.components.webassembly.authentication\\10.0.0\\staticwebassets\\AuthenticationService.js"
+    }
+  ]
+}
